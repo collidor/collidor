@@ -12,6 +12,10 @@
     "injection container",
     "injector"
   ],
+  "homepage": "https://github.com/collidor/collidor/tree/main/injector#readme",
+  "bugs": {
+    "url": "https://github.com/collidor/collidor/issues"
+  },
   "license": "MIT",
   "author": "Alykam Burdzaki <alykam@gmail.com> (https://alykam.com)",
   "repository": {
