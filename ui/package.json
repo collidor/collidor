@@ -1,6 +1,6 @@
 {
   "name": "@collidor/ui",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "High-performance Web Component UI library with Golden Ratio relative spacing and OKLCH derived colors",
   "keywords": [],
   "homepage": "https://github.com/collidor/collidor/tree/main/ui#readme",

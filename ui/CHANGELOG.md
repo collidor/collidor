@@ -1,3 +1,10 @@
+# [3.1.0](https://github.com/collidor/collidor/compare/@collidor/ui@3.0.1...@collidor/ui@3.1.0) (2026-12-28)
+
+
+### Features
+
+* **ui:** point package metadata at the collidor/collidor monorepo ([e3f2ea3](https://github.com/collidor/collidor/commit/e3f2ea3838d3f7a1d6ae4dd09324c9c060f194ef))
+
 ## [3.0.1](https://github.com/collidor/ui/compare/v3.0.0...v3.0.1) (2026-11-29)
 
 ### Bug Fixes
