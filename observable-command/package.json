@@ -1,12 +1,16 @@
 {
   "name": "@collidor/observable-command",
   "version": "1.1.1",
-  "description": "An umbrella package for collidor libraries.",
+  "description": "RxJS command bus on top of @collidor/command",
   "keywords": [
     "command",
     "command bus",
     "command handler"
   ],
+  "homepage": "https://github.com/collidor/collidor/tree/main/observable-command#readme",
+  "bugs": {
+    "url": "https://github.com/collidor/collidor/issues"
+  },
   "license": "MIT",
   "author": "Alykam Burdzaki <alykam@gmail.com> (https://alykam.com)",
   "repository": {
