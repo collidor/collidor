@@ -1,6 +1,6 @@
 {
   "name": "@collidor/event",
-  "version": "4.7.2",
+  "version": "4.8.0",
   "description": "A small library to create, register and listen to events.",
   "keywords": [
     "event",

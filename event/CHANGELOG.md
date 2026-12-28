@@ -1,3 +1,10 @@
+# [4.8.0](https://github.com/collidor/collidor/compare/@collidor/event@4.7.2...@collidor/event@4.8.0) (2026-12-28)
+
+
+### Features
+
+* **event:** point package metadata at the collidor/collidor monorepo ([089f412](https://github.com/collidor/collidor/commit/089f4121fab6648aa83b9bada201707b0c873860))
+
 ## [4.7.2](https://github.com/collidor/event/compare/v4.7.1...v4.7.2) (2026-10-08)
 
 ### Bug Fixes
