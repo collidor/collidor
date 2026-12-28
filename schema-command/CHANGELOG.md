@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/collidor/collidor/compare/@collidor/schema-command@1.1.3...@collidor/schema-command@1.2.0) (2026-12-28)
+
+
+### Features
+
+* **schema-command:** point package metadata at the collidor/collidor monorepo ([41fbc19](https://github.com/collidor/collidor/commit/41fbc19994c481d520536b1572939ff89d028d94))
+
 ## [1.1.3](https://github.com/collidor/schema-command/compare/v1.1.2...v1.1.3) (2026-10-09)
 
 ### Bug Fixes
