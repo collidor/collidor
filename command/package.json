@@ -7,6 +7,10 @@
     "command bus",
     "command handler"
   ],
+  "homepage": "https://github.com/collidor/collidor/tree/main/command#readme",
+  "bugs": {
+    "url": "https://github.com/collidor/collidor/issues"
+  },
   "license": "MIT",
   "author": "Alykam Burdzaki <alykam@gmail.com> (https://alykam.com)",
   "repository": {
