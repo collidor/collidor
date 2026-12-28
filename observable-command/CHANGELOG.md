@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/collidor/collidor/compare/@collidor/observable-command@1.1.1...@collidor/observable-command@1.2.0) (2026-12-28)
+
+
+### Features
+
+* **observable-command:** point package metadata at the collidor/collidor monorepo ([f9b4a96](https://github.com/collidor/collidor/commit/f9b4a96685c87aaa0d570ac2ee4e14e8f5ea4740))
+
 ## [1.1.1](https://github.com/collidor/observable-command/compare/v1.1.0...v1.1.1) (2026-10-09)
 
 ### Bug Fixes
