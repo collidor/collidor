@@ -1,6 +1,6 @@
 {
   "name": "@collidor/struct",
-  "version": "3.1.1",
+  "version": "3.2.0",
   "description": "Modular data structure builder with Standard Schema, JSON Schema, Zod interop, Axon graph port typing, and Vee-Validate form generation",
   "homepage": "https://github.com/collidor/collidor/tree/main/struct#readme",
   "bugs": {
