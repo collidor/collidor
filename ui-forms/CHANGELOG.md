@@ -1,3 +1,15 @@
+# [1.2.0](https://github.com/collidor/collidor/compare/@collidor/ui-forms@1.1.1...@collidor/ui-forms@1.2.0) (2026-12-28)
+
+
+### Bug Fixes
+
+* **ui-forms:** build the form tree once per keystroke and keep the table when an unrelated field changes ([776c301](https://github.com/collidor/collidor/commit/776c30165e211989657af6a3ed958f0375d07cc1))
+
+
+### Features
+
+* **ui-forms:** point package metadata at the collidor/collidor monorepo ([0fbc37f](https://github.com/collidor/collidor/commit/0fbc37f44fe15c54749a71674c16f44c6848502a))
+
 ## [1.1.1](https://github.com/collidor/ui-forms/compare/v1.1.0...v1.1.1) (2026-12-05)
 
 ### Bug Fixes

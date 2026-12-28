@@ -1,6 +1,6 @@
 {
   "name": "@collidor/ui-forms",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Schema-driven forms for @collidor/ui: renders @collidor/struct form trees as <ui-struct-form>",
   "homepage": "https://github.com/collidor/collidor/tree/main/ui-forms#readme",
   "bugs": {
