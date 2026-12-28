@@ -21,6 +21,13 @@
     "url": "git+https://github.com/collidor/collidor.git",
     "directory": "event"
   },
+  "files": [
+    "dist",
+    "src",
+    "!**/*.test.ts",
+    "!**/*.spec.ts",
+    "!**/__tests__"
+  ],
   "type": "module",
   "exports": {
     ".": {
@@ -29,13 +36,6 @@
       "require": "./dist/main.cjs"
     }
   },
-  "files": [
-    "dist",
-    "src",
-    "!**/*.test.ts",
-    "!**/*.spec.ts",
-    "!**/__tests__"
-  ],
   "publishConfig": {
     "access": "public"
   },

@@ -6,33 +6,19 @@
     ".": "./src/main.ts"
   },
   "publish": {
-    "include": [
-      "./src/**/*",
-      "README.md",
-      "deno.json",
-      "deno.lock",
-      "LICENSE"
-    ],
-    "exclude": [
-      "dist",
-      "**/*.test.ts"
-    ]
+    "include": ["./src/**/*", "README.md", "deno.json", "deno.lock", "LICENSE"],
+    "exclude": ["dist", "**/*.test.ts"]
   },
   "imports": {
     "@collidor/injector": "jsr:@collidor/injector@^2.4.17"
   },
   "lint": {
     "rules": {
-      "exclude": [
-        "no-explicit-any"
-      ]
+      "exclude": ["no-explicit-any"]
     }
   },
   "compilerOptions": {
-    "lib": [
-      "ESNext",
-      "deno.window"
-    ],
+    "lib": ["ESNext", "deno.window"],
     "noUncheckedIndexedAccess": true,
     "strict": true
   }

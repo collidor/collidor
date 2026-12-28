@@ -18,6 +18,13 @@
     "url": "git+https://github.com/collidor/collidor.git",
     "directory": "toolkit"
   },
+  "files": [
+    "dist",
+    "src",
+    "!**/*.test.ts",
+    "!**/*.spec.ts",
+    "!**/__tests__"
+  ],
   "type": "module",
   "exports": {
     "./command": {
@@ -61,13 +68,6 @@
       "require": "./dist/struct.cjs"
     }
   },
-  "files": [
-    "dist",
-    "src",
-    "!**/*.test.ts",
-    "!**/*.spec.ts",
-    "!**/__tests__"
-  ],
   "publishConfig": {
     "access": "public",
     "provenance": true

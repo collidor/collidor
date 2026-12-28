@@ -4,26 +4,11 @@
   "license": "MIT",
   "exports": "./src/main.ts",
   "compilerOptions": {
-    "lib": [
-      "deno.window",
-      "deno.ns",
-      "dom.iterable",
-      "ESNext",
-      "DOM"
-    ]
+    "lib": ["deno.window", "deno.ns", "dom.iterable", "ESNext", "DOM"]
   },
   "publish": {
-    "include": [
-      "./src/**/*",
-      "README.md",
-      "deno.json",
-      "deno.lock",
-      "LICENSE"
-    ],
-    "exclude": [
-      "dist",
-      "**/*.test.ts"
-    ]
+    "include": ["./src/**/*", "README.md", "deno.json", "deno.lock", "LICENSE"],
+    "exclude": ["dist", "**/*.test.ts"]
   },
   "imports": {
     "@collidor/command": "jsr:@collidor/command@^7.3.4",
@@ -31,12 +16,8 @@
   },
   "lint": {
     "rules": {
-      "exclude": [
-        "no-explicit-any"
-      ],
-      "include": [
-        "no-console"
-      ]
+      "exclude": ["no-explicit-any"],
+      "include": ["no-console"]
     }
   }
 }

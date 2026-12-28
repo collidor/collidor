@@ -14,26 +14,11 @@
     "./struct": "./src/struct.ts"
   },
   "compilerOptions": {
-    "lib": [
-      "deno.window",
-      "deno.ns",
-      "dom.iterable",
-      "ESNext",
-      "DOM"
-    ]
+    "lib": ["deno.window", "deno.ns", "dom.iterable", "ESNext", "DOM"]
   },
   "publish": {
-    "include": [
-      "./src/**/*",
-      "README.md",
-      "deno.json",
-      "deno.lock",
-      "LICENSE"
-    ],
-    "exclude": [
-      "dist",
-      "**/*.test.ts"
-    ]
+    "include": ["./src/**/*", "README.md", "deno.json", "deno.lock", "LICENSE"],
+    "exclude": ["dist", "**/*.test.ts"]
   },
   "imports": {
     "@collidor/event": "jsr:@collidor/event@^4.7.2",
@@ -47,16 +32,9 @@
   },
   "lint": {
     "rules": {
-      "exclude": [
-        "no-explicit-any"
-      ],
-      "include": [
-        "no-console"
-      ]
+      "exclude": ["no-explicit-any"],
+      "include": ["no-console"]
     }
   },
-  "exclude": [
-    "dist",
-    "demo"
-  ]
+  "exclude": ["dist", "demo"]
 }

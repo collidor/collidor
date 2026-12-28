@@ -6,19 +6,8 @@
     ".": "./src/index.ts"
   },
   "publish": {
-    "include": [
-      "./src/**/*",
-      "README.md",
-      "deno.json",
-      "deno.lock",
-      "LICENSE"
-    ],
-    "exclude": [
-      "dist",
-      "src/**/__tests__/**/*",
-      "src/env.d.ts",
-      "**/*.test.ts"
-    ]
+    "include": ["./src/**/*", "README.md", "deno.json", "deno.lock", "LICENSE"],
+    "exclude": ["dist", "src/**/__tests__/**/*", "src/env.d.ts", "**/*.test.ts"]
   },
   "imports": {
     "lit": "npm:lit@^3.3.0",
@@ -26,21 +15,11 @@
   },
   "lint": {
     "rules": {
-      "exclude": [
-        "no-explicit-any",
-        "no-window",
-        "no-window-prefix"
-      ]
+      "exclude": ["no-explicit-any", "no-window", "no-window-prefix"]
     }
   },
   "compilerOptions": {
-    "lib": [
-      "deno.window",
-      "deno.ns",
-      "dom.iterable",
-      "ESNext",
-      "DOM"
-    ],
+    "lib": ["deno.window", "deno.ns", "dom.iterable", "ESNext", "DOM"],
     "noImplicitOverride": false
   }
 }

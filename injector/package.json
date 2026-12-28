@@ -23,10 +23,6 @@
     "url": "git+https://github.com/collidor/collidor.git",
     "directory": "injector"
   },
-  "type": "module",
-  "main": "dist/main.cjs",
-  "module": "dist/main.js",
-  "types": "dist/main.d.ts",
   "files": [
     "dist",
     "src",
@@ -34,6 +30,10 @@
     "!**/*.spec.ts",
     "!**/__tests__"
   ],
+  "type": "module",
+  "main": "dist/main.cjs",
+  "module": "dist/main.js",
+  "types": "dist/main.d.ts",
   "publishConfig": {
     "access": "public"
   },
