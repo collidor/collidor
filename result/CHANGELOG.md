@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/collidor/collidor/compare/@collidor/result@1.0.5...@collidor/result@1.1.0) (2026-12-28)
+
+
+### Features
+
+* **result:** point package metadata at the collidor/collidor monorepo ([2f87a9e](https://github.com/collidor/collidor/commit/2f87a9e85ba562a2361c26a34f0da5e09eaeff1b))
+
 ## [1.0.5](https://github.com/collidor/result/compare/v1.0.4...v1.0.5) (2026-08-16)
 
 ### Bug Fixes

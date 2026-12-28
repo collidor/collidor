@@ -1,6 +1,6 @@
 {
   "name": "@collidor/result",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "A lightweight, type-safe Result pattern implementation for robust error handling.",
   "keywords": [
     "error handling",
