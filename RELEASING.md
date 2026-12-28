@@ -1,6 +1,6 @@
 # Releasing
 
-Everything runs from one file: [`.github/workflows/pipeline.yml`](.github/workflows/pipeline.yml).
+Everything runs from one file: [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
 
 | Event                        | What happens                                                                         |
 | ---------------------------- | ------------------------------------------------------------------------------------ |
@@ -32,7 +32,7 @@ Because "missing on the registry" is the only criterion, re-running the pipeline
   `sh scripts/release/bootstrap-tags.sh && git push origin --tags`. The release job refuses to run
   without them (semantic-release would restart at `1.0.0`).
 - **Trusted publishers.** On npmjs.com, for every package, set the Trusted Publisher to this repository and
-  workflow file `pipeline.yml`. On jsr.io, link every package to this repository.
+  workflow file `publish.yml`. On jsr.io, link every package to this repository.
 - **`repository` fields.** Each `package.json` points at `https://github.com/collidor/collidor.git`
   (`directory` = the package folder). npm provenance fails if that does not match the repository the
   workflow runs in; adjust it if the monorepo lives elsewhere.

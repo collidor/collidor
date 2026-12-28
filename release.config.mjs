@@ -6,7 +6,7 @@
 //
 // semantic-release only decides the version, writes CHANGELOG/package.json/deno.json, commits,
 // tags and creates the GitHub release. It never publishes anything: `npm stage publish` and
-// `deno publish` are explicit steps of .github/workflows/pipeline.yml (OIDC trusted publishing
+// `deno publish` are explicit steps of .github/workflows/publish.yml (OIDC trusted publishing
 // has to be requested by a workflow step, not from inside a subprocess).
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";

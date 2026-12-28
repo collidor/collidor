@@ -1,5 +1,5 @@
 // Lists the publishable packages of the monorepo (top-level directories with a non-private
-// package.json). Used by .github/workflows/pipeline.yml.
+// package.json). Used by .github/workflows/publish.yml.
 //
 //   node scripts/release/packages.mjs --dirs      one package directory per line
 //   node scripts/release/packages.mjs --pending   JSON array for the publish job matrix:
