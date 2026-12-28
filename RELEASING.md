@@ -17,14 +17,19 @@ Everything runs from one file: [`.github/workflows/publish.yml`](.github/workflo
    - it writes `CHANGELOG.md` and the version in `package.json` (+ `deno.json` / `jsr.json`), commits
      `chore(release): <name>@<version> [skip ci]`, tags `<name>@<version>` and creates the GitHub release.
    - it **never publishes**.
-2. The same job asks npm and JSR which current versions are missing (`packages.mjs --pending`) and passes
-   that list on.
+2. The same job asks npm which current versions are missing (`packages.mjs --pending`) and passes
+   that list on. JSR checks and publishing are currently disabled.
 3. **`publish` job** (one matrix entry per package with something missing) builds, runs `pnpm pack`
-   (rewrites `workspace:^` to real ranges) and then publishes each npm package with
-   `npm stage publish` (approve the version on npmjs.com) and any JSR package with `deno publish`.
+   (rewrites `workspace:^` to real ranges) and then stages each npm package with
+   `npm stage publish` (approve the version on npmjs.com).
    No publish command lives in a script, a package.json or a plugin.
 
-Because "missing on the registry" is the only criterion, re-running the pipeline retries whatever failed.
+Re-running the pipeline retries missing versions. Published versions are skipped by the matrix.
+Versions already staged (awaiting approval), or published after the matrix was computed, are a
+successful no-op if npm explicitly reports a duplicate version. Authentication, permissions, network
+and other errors still fail the job. Existing staged or published tarballs are never replaced.
+
+The duplicate-error guard has regression tests: `node --test scripts/release/*.test.mjs` (also run in CI).
 
 ## One-time setup
 
