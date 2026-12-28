@@ -1,0 +1,21 @@
+{
+  "name": "@collidor/ui-forms",
+  "version": "1.2.0",
+  "license": "MIT",
+  "exports": "./src/index.ts",
+  "nodeModulesDir": "none",
+  "publish": {
+    "include": ["./src/**/*", "README.md", "deno.json", "LICENSE"],
+    "exclude": ["src/**/__tests__/**/*"]
+  },
+  "imports": {
+    "@collidor/struct/form": "npm:@collidor/struct@^3.1.0/form",
+    "@collidor/ui": "npm:@collidor/ui@^3.0.1",
+    "lit": "npm:lit@^3.3.0",
+    "lit/": "npm:/lit@^3.3.0/"
+  },
+  "compilerOptions": {
+    "lib": ["deno.window", "deno.ns", "dom.iterable", "ESNext", "DOM"],
+    "noImplicitOverride": false
+  }
+}
