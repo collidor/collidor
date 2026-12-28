@@ -229,10 +229,6 @@ jobs:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
 
-      - uses: denoland/setup-deno@v2
-        with:
-          deno-version: v2.x
-
       # trusted publishing and staged publishing need a recent npm, the one bundled with Node is older
       - name: Update npm
         run: npm install -g npm@latest
@@ -256,7 +252,14 @@ jobs:
         if: matrix.npm
         run: npm stage publish "${{ steps.pack.outputs.tarball }}" --provenance --access public
 
-      - name: JSR publish ${{ matrix.tag }}
-        if: matrix.jsr
-        working-directory: ${{ matrix.dir }}
-        run: deno publish --allow-slow-types --allow-dirty
+      # JSR publishing is disabled until the JSR packages are linked to this repository
+      # (deno publish failed with actorNotAuthorized). Re-enable together with the `jsr` check in
+      # scripts/release/packages.mjs; setup-deno is needed again too:
+      #
+      # - uses: denoland/setup-deno@v2
+      #   with:
+      #     deno-version: v2.x
+      # - name: JSR publish ${{ matrix.tag }}
+      #   if: matrix.jsr
+      #   working-directory: ${{ matrix.dir }}
+      #   run: deno publish --allow-slow-types --allow-dirty

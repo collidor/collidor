@@ -57,6 +57,8 @@ One toolchain, [Vite+](https://viteplus.dev) (`vite-plus`, one version via the p
 | test        | `pnpm test`      | Vitest via `vp test run`; import from `vite-plus/test`              |
 | typecheck   | `pnpm typecheck` | `tsc --noEmit` per package                                          |
 
+**JSR publishing is disabled for now** (the `deno publish` step in `publish.yml` and the JSR check in
+`packages.mjs` are commented out; versions are still kept in sync in `deno.json` / `jsr.json`).
 Deno is only used to publish to JSR (`deno publish`); `deno.json` / `jsr.json` exist for that and no test
 runs on Deno. Lit packages (`ui`, `ui-forms`) are excluded from embedded-template formatting on purpose
 (see the override in `vite.config.ts`): reflowing `html` templates changes `textContent`.

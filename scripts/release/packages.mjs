@@ -56,9 +56,12 @@ async function pending() {
       const npm = !(await exists(
         `https://registry.npmjs.org/${pkg.name.replace("/", "%2F")}/${pkg.version}`,
       ));
-      const jsr =
-        pkg.jsrName !== null &&
-        !(await exists(`https://jsr.io/${pkg.jsrName}/${pkg.version}_meta.json`));
+      // JSR publishing is disabled for now, so a missing JSR version must not keep a package
+      // pending. Re-enable together with the JSR step in .github/workflows/publish.yml:
+      // const jsr =
+      //   pkg.jsrName !== null &&
+      //   !(await exists(`https://jsr.io/${pkg.jsrName}/${pkg.version}_meta.json`));
+      const jsr = false;
       return { ...pkg, npm, jsr };
     }),
   );
