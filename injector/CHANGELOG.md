@@ -1,3 +1,10 @@
+# [2.5.0](https://github.com/collidor/collidor/compare/@collidor/injector@2.4.20...@collidor/injector@2.5.0) (2026-12-28)
+
+
+### Features
+
+* **injector:** point package metadata at the collidor/collidor monorepo ([0108996](https://github.com/collidor/collidor/commit/0108996af46c62dccdaf3e38b9040f55b810692d))
+
 ## [2.4.20](https://github.com/collidor/injector/compare/v2.4.19...v2.4.20) (2026-08-16)
 
 ### Bug Fixes

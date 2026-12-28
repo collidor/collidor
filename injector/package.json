@@ -1,6 +1,6 @@
 {
   "name": "@collidor/injector",
-  "version": "2.4.20",
+  "version": "2.5.0",
   "description": "A tiny dependency injection container with type inference",
   "keywords": [
     "DI",
