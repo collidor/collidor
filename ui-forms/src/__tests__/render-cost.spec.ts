@@ -63,7 +63,12 @@ describe("what a keystroke costs", () => {
     const b = field(form, "B");
     const mutations: MutationRecord[] = [];
     const observer = new MutationObserver((records) => mutations.push(...records));
-    observer.observe(form, { subtree: true, childList: true, attributes: true, characterData: true });
+    observer.observe(form, {
+      subtree: true,
+      childList: true,
+      attributes: true,
+      characterData: true,
+    });
 
     form.setFieldValue("a", "x");
     await form.updateComplete;

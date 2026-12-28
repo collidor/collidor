@@ -324,11 +324,38 @@ export class UIStructForm<TValues = Record<string, unknown>> extends UIElement<
     this.#ds.init();
   }
 
-  /** The tree built for the update in progress, so one keystroke builds it once, not per reader. */
+  /** The tree for the current values, so one keystroke builds it once, not once per reader. */
   #cachedTree: { nodes: any[] } | null = null;
 
+  /**
+   * What `#cachedTree` was built from. A write replaces the controller's root values, so while
+   * both are unchanged the tree is still current and the update a write schedules can reuse it
+   * instead of building the same tree again. (A session that returns a new root on every read
+   * never matches, and simply rebuilds.)
+   */
+  #treeSource: { controller: FormSession<any>; root: unknown } | null = null;
+
+  #isTreeCurrent(): boolean {
+    const source = this.#treeSource;
+    return (
+      this.#cachedTree !== null &&
+      source !== null &&
+      source.controller === this.#controller &&
+      source.root === this.#controller?.readRoot()
+    );
+  }
+
+  /** Builds the tree and remembers what it was built from. */
+  #cacheTree(): void {
+    this.#cachedTree = this.#buildTree();
+    this.#treeSource = this.#controller
+      ? { controller: this.#controller, root: this.#controller.readRoot() }
+      : null;
+  }
+
   #tree(): { nodes: any[] } | null {
-    return this.#cachedTree ?? this.#buildTree();
+    if (!this.#isTreeCurrent()) this.#cacheTree();
+    return this.#cachedTree;
   }
 
   #buildTree(): { nodes: any[] } | null {
@@ -414,14 +441,7 @@ export class UIStructForm<TValues = Record<string, unknown>> extends UIElement<
 
   protected override willUpdate(changed: PropertyValues): void {
     super.willUpdate(changed);
-    this.#cachedTree = this.#buildTree();
     this.#syncFields();
-  }
-
-  protected override updated(changed: PropertyValues): void {
-    super.updated(changed);
-    // handlers that run between updates must see the current values, not this update's tree
-    this.#cachedTree = null;
   }
 
   public validate(): boolean {

@@ -13,9 +13,45 @@ import type { RecordsEditor } from "./records-editor.ts";
 import type { RowDialog } from "./row-dialog.ts";
 import { fieldId, type StructFormField } from "./sources.ts";
 
+/** Whether two values are the same, or objects / arrays holding the same things one level deep. */
+function sameShallow(a: unknown, b: unknown): boolean {
+  if (a === b) return true;
+  if (typeof a !== "object" || typeof b !== "object" || a === null || b === null) return false;
+  if (Array.isArray(a) !== Array.isArray(b)) return false;
+  const left = a as Record<string, unknown>;
+  const right = b as Record<string, unknown>;
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length && keys.every((key) => left[key] === right[key]);
+}
+
+/**
+ * What a table is made of, ignoring which tree the field came from: a new tree has new field
+ * objects (and new `widgetProps`), but a table whose schema did not change must keep its parts.
+ */
+function sameTableConfig(a: StructFormField, b: StructFormField): boolean {
+  if (a === b) return true;
+  const left = (a.widgetProps || {}) as Record<string, unknown>;
+  const right = (b.widgetProps || {}) as Record<string, unknown>;
+  const columns = (props: Record<string, unknown>) =>
+    Array.isArray(props.columns) ? (props.columns as unknown[]) : undefined;
+  const leftColumns = columns(left);
+  const rightColumns = columns(right);
+  return (
+    (a as any).descriptor === (b as any).descriptor &&
+    left.sortable === right.sortable &&
+    (leftColumns === rightColumns ||
+      (leftColumns !== undefined &&
+        rightColumns !== undefined &&
+        leftColumns.length === rightColumns.length &&
+        leftColumns.every((column, i) => sameShallow(column, rightColumns[i]))))
+  );
+}
+
 /** What a table is given, and what it was made from. */
 interface TableParts {
   readonly field: StructFormField;
+  readonly virtual: boolean | Record<string, unknown>;
+  readonly remote: boolean;
   readonly value: unknown;
   readonly items: unknown[] | undefined;
   readonly locked: boolean;
@@ -34,6 +70,8 @@ export class CollectionWidgets {
   #dialog: RowDialog;
   #records: RecordsEditor;
   #tableParts = new Map<string, TableParts>();
+  /** The field of each table in the latest tree: what its handlers act on, whichever tree built them. */
+  #latestField = new Map<string, StructFormField>();
 
   constructor(
     host: StructFormHost,
@@ -49,6 +87,7 @@ export class CollectionWidgets {
 
   clearCache(): void {
     this.#tableParts.clear();
+    this.#latestField.clear();
   }
 
   renderTable(field: StructFormField, value: unknown, cell?: Record<string, string>) {
@@ -56,6 +95,7 @@ export class CollectionWidgets {
     const label = field.label || key;
     const props = (field.widgetProps || {}) as Record<string, unknown>;
     const cached = this.#ds.get(key);
+    this.#latestField.set(key, field);
 
     // What is wrong with this list: its own error (a required list that is missing) and each
     // row's, so a refused submit always says where and why.
@@ -83,13 +123,8 @@ export class CollectionWidgets {
           label?: string;
         }>)
       : [];
-    const { rows, tableColumns } = this.#tablePartsOf(
-      field,
-      value,
-      cached?.items,
-      locked,
-      canRemove,
-    );
+    const parts = this.#tablePartsOf(field, props, value, cached?.items, locked, canRemove);
+    const { rows, tableColumns, virtual, remote } = parts;
 
     return html`
       <div
@@ -143,7 +178,8 @@ export class CollectionWidgets {
             [
               tableColumns,
               rows,
-              field,
+              virtual,
+              remote,
               locked,
               cached?.loading,
               cached?.total,
@@ -154,8 +190,8 @@ export class CollectionWidgets {
               <ui-table
                 .columns=${tableColumns}
                 .data=${rows}
-                .virtual=${virtualOf(field, props)}
-                ?remote=${Boolean(field.dataSource || props.remote)}
+                .virtual=${virtual}
+                ?remote=${remote}
                 ?loading=${Boolean(cached?.loading || props.loading)}
                 .total=${cached?.total ?? (props.total as number | undefined)}
                 bordered
@@ -165,7 +201,8 @@ export class CollectionWidgets {
                 @ui-page-request=${(e: UITablePageRequestEvent) =>
                   this.#ds.getPage(key, field, e.detail)}
                 @ui-row-click=${(e: UITableRowClickEvent) => {
-                  if (!locked) this.#dialog.open(field, e.detail.index);
+                  if (!locked)
+                    this.#dialog.open(this.#latestField.get(key) ?? field, e.detail.index);
                 }}
               ></ui-table>
             `,
@@ -222,6 +259,7 @@ export class CollectionWidgets {
    */
   #tablePartsOf(
     field: StructFormField,
+    props: Record<string, unknown>,
     value: unknown,
     items: unknown[] | undefined,
     locked: boolean,
@@ -229,9 +267,13 @@ export class CollectionWidgets {
   ): TableParts {
     const key = fieldId(field);
     const known = this.#tableParts.get(key);
+    const virtual = virtualOf(field, props);
+    const remote = Boolean(field.dataSource || props.remote);
     if (
       known &&
-      known.field === field &&
+      sameTableConfig(known.field, field) &&
+      sameShallow(known.virtual, virtual) &&
+      known.remote === remote &&
       known.value === value &&
       known.items === items &&
       known.locked === locked &&
@@ -239,7 +281,6 @@ export class CollectionWidgets {
     ) {
       return known;
     }
-    const props = (field.widgetProps || {}) as Record<string, unknown>;
     let columns = Array.isArray(props.columns)
       ? [...(props.columns as Array<Record<string, unknown>>)]
       : [];
@@ -321,7 +362,7 @@ export class CollectionWidgets {
                 editBtn.style.color = "var(--ui-color-text, oklch(0.96 0.01 260))";
                 editBtn.onclick = (e) => {
                   e.stopPropagation();
-                  this.#dialog.open(field, index);
+                  this.#dialog.open(this.#latestField.get(key) ?? field, index);
                 };
 
                 const delBtn = document.createElement("button");
@@ -349,7 +390,17 @@ export class CollectionWidgets {
           ]),
     ];
 
-    const parts: TableParts = { field, value, items, locked, canRemove, rows, tableColumns };
+    const parts: TableParts = {
+      field,
+      virtual,
+      remote,
+      value,
+      items,
+      locked,
+      canRemove,
+      rows,
+      tableColumns,
+    };
     this.#tableParts.set(key, parts);
     return parts;
   }

@@ -169,7 +169,13 @@ export class TreeRenderer {
     const contents = children.map((child) => this.renderNode(child, cellOf?.(child), inGrid));
     const ids = children.map((child) => child?.id);
     const keyed = ids.every((id) => typeof id === "string") && new Set(ids).size === ids.length;
-    return keyed ? repeat(ids as string[], (id) => id, (_id, index) => contents[index]) : contents;
+    return keyed
+      ? repeat(
+          ids as string[],
+          (id) => id,
+          (_id, index) => contents[index],
+        )
+      : contents;
   }
 
   /** @param cell grid cell style, when the node is a child of a `grid` layout. */

@@ -138,9 +138,9 @@ test.describe(`${N} rows and options`, () => {
     await note.pressSequentially("typed away from the table");
     await expect(note).toHaveValue("typed away from the table");
 
-    expect(await page.evaluate(() => (window as unknown as { tableSets: unknown }).tableSets)).toEqual(
-      { data: 0, columns: 0 },
-    );
+    expect(
+      await page.evaluate(() => (window as unknown as { tableSets: unknown }).tableSets),
+    ).toEqual({ data: 0, columns: 0 });
   });
 
   test("submitting the 5000-row form validates it in a sane time", async ({ page }) => {
