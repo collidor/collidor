@@ -3,8 +3,7 @@
 //
 //   node scripts/release/packages.mjs --dirs      one package directory per line
 //   node scripts/release/packages.mjs --pending   JSON array for the publish job matrix:
-//                                                 the packages whose current version is missing on
-//                                                 npm and/or JSR
+//                                                 packages whose current version is missing on npm and/or JSR
 //   node scripts/release/packages.mjs --tagless   directories that have no release tag yet
 //
 // `--pending` asks the registries instead of relying on a flag file, so a run that failed halfway
@@ -15,9 +14,6 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
-// These publish with `npm stage publish` (approved by hand on npmjs.com) instead of `npm publish`.
-const STAGED = new Set(["@collidor/ui", "@collidor/ui-forms"]);
-
 const readJson = (file) => JSON.parse(readFileSync(file, "utf8"));
 
 export function listPackages() {
@@ -42,7 +38,6 @@ export function listPackages() {
         version: manifest.version,
         tag: `${manifest.name}@${manifest.version}`,
         jsrName: jsrManifest ? jsrManifest.name : null,
-        stage: STAGED.has(manifest.name),
       };
     })
     .sort((a, b) => a.dir.localeCompare(b.dir));

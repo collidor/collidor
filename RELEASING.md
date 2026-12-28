@@ -20,9 +20,9 @@ Everything runs from one file: [`.github/workflows/pipeline.yml`](.github/workfl
 2. The same job asks npm and JSR which current versions are missing (`packages.mjs --pending`) and passes
    that list on.
 3. **`publish` job** (one matrix entry per package with something missing) builds, runs `pnpm pack`
-   (rewrites `workspace:^` to real ranges) and then publishes with explicit steps in the workflow:
-   `npm publish` / `npm stage publish` (`@collidor/ui`, `@collidor/ui-forms`, approved on npmjs.com)
-   and `deno publish`. No publish command lives in a script, a package.json or a plugin.
+   (rewrites `workspace:^` to real ranges) and then publishes each npm package with
+   `npm stage publish` (approve the version on npmjs.com) and any JSR package with `deno publish`.
+   No publish command lives in a script, a package.json or a plugin.
 
 Because "missing on the registry" is the only criterion, re-running the pipeline retries whatever failed.
 

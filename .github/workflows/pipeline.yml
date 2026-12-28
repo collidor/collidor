@@ -4,7 +4,7 @@
 #   push to main / manual   ci + e2e -> docs (GitHub Pages)
 #                                    -> release (semantic-release per package) -> publish (npm, JSR)
 #
-# Publishing: every `npm publish` / `npm stage publish` / `deno publish` is a step of THIS file.
+# Publishing: every `npm stage publish` / `deno publish` is a step of THIS file.
 # They are deliberately not hidden behind semantic-release, a `pnpm publish`, a package script or any
 # other subprocess: npm's trusted publishing (OIDC) and provenance only work when the npm CLI itself
 # runs in a workflow step of the workflow registered as Trusted Publisher on npmjs.com / JSR.
@@ -249,13 +249,9 @@ jobs:
           pnpm --filter "${{ matrix.name }}" pack --pack-destination "$RUNNER_TEMP/pack"
           echo "tarball=$(ls "$RUNNER_TEMP"/pack/*.tgz)" >> "$GITHUB_OUTPUT"
 
-      - name: npm publish ${{ matrix.tag }}
-        if: matrix.npm && !matrix.stage
-        run: npm publish "${{ steps.pack.outputs.tarball }}" --provenance --access public
-
-      # staged: the version only goes live once approved on npmjs.com
+      # Every npm package is staged; the version goes live once approved on npmjs.com.
       - name: npm stage publish ${{ matrix.tag }} (approve on npmjs.com)
-        if: matrix.npm && matrix.stage
+        if: matrix.npm
         run: npm stage publish "${{ steps.pack.outputs.tarball }}" --provenance --access public
 
       - name: JSR publish ${{ matrix.tag }}
