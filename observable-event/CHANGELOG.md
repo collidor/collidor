@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/collidor/collidor/compare/@collidor/observable-event@1.1.1...@collidor/observable-event@1.2.0) (2026-12-28)
+
+
+### Features
+
+* **observable-event:** point package metadata at the collidor/collidor monorepo ([c8df6ae](https://github.com/collidor/collidor/commit/c8df6aefbed6713365871f68a066680d2a99e1ef))
+
 ## [1.1.1](https://github.com/collidor/observable-event/compare/v1.1.0...v1.1.1) (2026-10-09)
 
 ### Bug Fixes
