@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/collidor/collidor/compare/@collidor/toolkit@1.2.2...@collidor/toolkit@1.3.0) (2026-12-28)
+
+
+### Features
+
+* **toolkit:** point package metadata at the collidor/collidor monorepo ([2fc3d29](https://github.com/collidor/collidor/commit/2fc3d29f374db6cdf04976fda2505ec2b0550ca0))
+
 ## [1.2.2](https://github.com/collidor/toolkit/compare/v1.2.1...v1.2.2) (2026-10-19)
 
 ### Bug Fixes
