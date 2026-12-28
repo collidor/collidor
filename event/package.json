@@ -29,6 +29,13 @@
       "require": "./dist/main.cjs"
     }
   },
+  "files": [
+    "dist",
+    "src",
+    "!**/*.test.ts",
+    "!**/*.spec.ts",
+    "!**/__tests__"
+  ],
   "publishConfig": {
     "access": "public"
   },

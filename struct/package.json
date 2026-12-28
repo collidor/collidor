@@ -15,7 +15,10 @@
   },
   "files": [
     "dist",
-    "src"
+    "src",
+    "!**/*.test.ts",
+    "!**/*.spec.ts",
+    "!**/__tests__"
   ],
   "type": "module",
   "main": "./dist/index.cjs",

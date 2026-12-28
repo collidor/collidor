@@ -61,6 +61,13 @@
       "require": "./dist/struct.cjs"
     }
   },
+  "files": [
+    "dist",
+    "src",
+    "!**/*.test.ts",
+    "!**/*.spec.ts",
+    "!**/__tests__"
+  ],
   "publishConfig": {
     "access": "public",
     "provenance": true

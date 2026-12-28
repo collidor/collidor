@@ -27,6 +27,13 @@
   "main": "dist/main.cjs",
   "module": "dist/main.js",
   "types": "dist/main.d.ts",
+  "files": [
+    "dist",
+    "src",
+    "!**/*.test.ts",
+    "!**/*.spec.ts",
+    "!**/__tests__"
+  ],
   "publishConfig": {
     "access": "public"
   },
