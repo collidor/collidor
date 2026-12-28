@@ -2,6 +2,10 @@
   "name": "@collidor/ui-forms",
   "version": "1.1.1",
   "description": "Schema-driven forms for @collidor/ui: renders @collidor/struct form trees as <ui-struct-form>",
+  "homepage": "https://github.com/collidor/collidor/tree/main/ui-forms#readme",
+  "bugs": {
+    "url": "https://github.com/collidor/collidor/issues"
+  },
   "license": "MIT",
   "author": "Alykam Burdzaki <alykam@gmail.com> (https://alykam.com)",
   "repository": {
