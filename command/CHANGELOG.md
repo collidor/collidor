@@ -1,3 +1,10 @@
+# [7.4.0](https://github.com/collidor/collidor/compare/@collidor/command@7.3.4...@collidor/command@7.4.0) (2026-12-28)
+
+
+### Features
+
+* **command:** point package metadata at the collidor/collidor monorepo ([c4374fc](https://github.com/collidor/collidor/commit/c4374fcb1139ae28b73617a756b4e697a7581e6d))
+
 ## [7.3.4](https://github.com/collidor/command/compare/v7.3.3...v7.3.4) (2026-10-08)
 
 ### Bug Fixes
