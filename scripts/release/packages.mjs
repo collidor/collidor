@@ -2,8 +2,9 @@
 // package.json). Used by .github/workflows/publish.yml.
 //
 //   node scripts/release/packages.mjs --dirs      one package directory per line
-//   node scripts/release/packages.mjs --pending   JSON array for the publish job matrix:
-//                                                 packages whose current version is missing on npm and/or JSR
+//   node scripts/release/packages.mjs --pending npm|jsr
+//                                                 JSON array for one publish job matrix: packages whose
+//                                                 current version is missing on that registry
 //   node scripts/release/packages.mjs --tagless   directories that have no release tag yet
 //
 // `--pending` asks the registries instead of relying on a flag file, so a run that failed halfway
@@ -50,22 +51,19 @@ async function exists(url) {
   return true;
 }
 
-async function pending() {
+async function pending(registry) {
   const rows = await Promise.all(
     listPackages().map(async (pkg) => {
       const npm = !(await exists(
         `https://registry.npmjs.org/${pkg.name.replace("/", "%2F")}/${pkg.version}`,
       ));
-      // JSR publishing is disabled for now, so a missing JSR version must not keep a package
-      // pending. Re-enable together with the JSR step in .github/workflows/publish.yml:
-      // const jsr =
-      //   pkg.jsrName !== null &&
-      //   !(await exists(`https://jsr.io/${pkg.jsrName}/${pkg.version}_meta.json`));
-      const jsr = false;
+      const jsr =
+        pkg.jsrName !== null &&
+        !(await exists(`https://jsr.io/${pkg.jsrName}/${pkg.version}_meta.json`));
       return { ...pkg, npm, jsr };
     }),
   );
-  return rows.filter((row) => row.npm || row.jsr);
+  return rows.filter((row) => row[registry]);
 }
 
 function tagless() {
@@ -86,7 +84,12 @@ if (mode === "--dirs") {
       .join("\n"),
   );
 } else if (mode === "--pending") {
-  console.log(JSON.stringify(await pending()));
+  const registry = process.argv[3];
+  if (registry !== "npm" && registry !== "jsr") {
+    console.error("usage: packages.mjs --pending npm|jsr");
+    process.exit(1);
+  }
+  console.log(JSON.stringify(await pending(registry)));
 } else if (mode === "--tagless") {
   console.log(
     tagless()
@@ -94,6 +97,6 @@ if (mode === "--dirs") {
       .join("\n"),
   );
 } else {
-  console.error("usage: packages.mjs --dirs | --pending | --tagless");
+  console.error("usage: packages.mjs --dirs | --pending npm|jsr | --tagless");
   process.exit(1);
 }

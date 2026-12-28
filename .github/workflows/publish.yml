@@ -2,7 +2,7 @@
 #
 #   pull_request            ci (check, typecheck, build, test) + e2e
 #   push to main / manual   ci + e2e -> docs (GitHub Pages)
-#                                    -> release (semantic-release per package) -> publish (npm, JSR)
+#                                    -> release (semantic-release per package) -> publish-npm + publish-jsr
 #
 # Publishing: every `npm stage publish` / `deno publish` is a step of THIS file.
 # They are deliberately not hidden behind semantic-release, a `pnpm publish`, a package script or any
@@ -151,7 +151,8 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
-      pending: ${{ steps.pending.outputs.pending }}
+      npm: ${{ steps.pending.outputs.npm }}
+      jsr: ${{ steps.pending.outputs.jsr }}
       sha: ${{ steps.pending.outputs.sha }}
     steps:
       # always the tip of main (not the commit that triggered the run), so a re-run sees the
@@ -199,24 +200,28 @@ jobs:
         run: |
           git pull --ff-only origin main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          pending=$(node scripts/release/packages.mjs --pending)
-          echo "pending=$pending" >> "$GITHUB_OUTPUT"
-          echo "$pending" | node -e 'for (const p of JSON.parse(require("fs").readFileSync(0, "utf8"))) console.log(`${p.tag}  npm=${p.npm} jsr=${p.jsr}`)'
+          for registry in npm jsr; do
+            pending=$(node scripts/release/packages.mjs --pending "$registry")
+            echo "$registry=$pending" >> "$GITHUB_OUTPUT"
+            echo "$registry: $(echo "$pending" | node -e 'console.log(JSON.parse(require("fs").readFileSync(0, "utf8")).map((p) => p.tag).join(" ") || "nothing to publish")')"
+          done
 
   # ---------------------------------------------------------------------------------------------
+  # npm and JSR are separate jobs on purpose: a version staged on npm (waiting for approval) is
+  # not "published" yet, and must never hold back or re-run the JSR publish, or the other way round.
   # One job per package that has something to publish. All publishing happens in the steps below.
-  publish:
-    name: Publish ${{ matrix.name }}
+  publish-npm:
+    name: npm ${{ matrix.name }}
     needs: [release]
-    if: needs.release.outputs.pending != '[]'
+    if: needs.release.outputs.npm != '[]'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        include: ${{ fromJSON(needs.release.outputs.pending) }}
+        include: ${{ fromJSON(needs.release.outputs.npm) }}
     permissions:
       contents: read
-      id-token: write # OIDC: npm trusted publishing + provenance, JSR
+      id-token: write # OIDC: npm trusted publishing + provenance
     steps:
       # the commit that contains the release commits
       - uses: actions/checkout@v4
@@ -255,7 +260,6 @@ jobs:
       # yet), or another run may publish it after the matrix was computed. Only duplicate-version
       # errors are successful no-ops; auth, permissions, network and other errors still fail.
       - name: npm stage publish ${{ matrix.tag }} (approve on npmjs.com)
-        if: matrix.npm
         env:
           PACKAGE_NAME: ${{ matrix.name }}
           PACKAGE_VERSION: ${{ matrix.version }}
@@ -273,14 +277,40 @@ jobs:
             exit "$status"
           fi
 
-      # JSR publishing is disabled until the JSR packages are linked to this repository
-      # (deno publish failed with actorNotAuthorized). Re-enable together with the `jsr` check in
-      # scripts/release/packages.mjs; setup-deno is needed again too:
-      #
-      # - uses: denoland/setup-deno@v2
-      #   with:
-      #     deno-version: v2.x
-      # - name: JSR publish ${{ matrix.tag }}
-      #   if: matrix.jsr
-      #   working-directory: ${{ matrix.dir }}
-      #   run: deno publish --allow-slow-types --allow-dirty
+  publish-jsr:
+    name: JSR ${{ matrix.name }}
+    needs: [release]
+    if: needs.release.outputs.jsr != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.release.outputs.jsr) }}
+    permissions:
+      contents: read
+      id-token: write # OIDC: JSR trusted publishing (link the package to this repository on jsr.io)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.sha }}
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      # see scripts/release/jsr-dir.sh for where each package is published from
+      - name: JSR publish ${{ matrix.tag }}
+        env:
+          PACKAGE_DIR: ${{ matrix.dir }}
+        run: |
+          cd "$(scripts/release/jsr-dir.sh "$PACKAGE_DIR")"
+          deno publish --allow-slow-types --allow-dirty

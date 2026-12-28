@@ -2,11 +2,11 @@
 
 Everything runs from one file: [`.github/workflows/publish.yml`](.github/workflows/publish.yml).
 
-| Event                        | What happens                                                                         |
-| ---------------------------- | ------------------------------------------------------------------------------------ |
-| pull request                 | `ci` (lint, typecheck, build, test) and `e2e`                                        |
-| push to `main`               | the above, then `docs` (GitHub Pages), `release` (versions) and `publish` (npm, JSR) |
-| manual (`workflow_dispatch`) | same as a push to `main`; use it to retry a failed publish                           |
+| Event                        | What happens                                                                                      |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- |
+| pull request                 | `ci` (lint, typecheck, build, test) and `e2e`                                                     |
+| push to `main`               | the above, then `docs` (GitHub Pages), `release` (versions), then `publish-npm` and `publish-jsr` |
+| manual (`workflow_dispatch`) | same as a push to `main`; use it to retry a failed publish                                        |
 
 ## How a release happens
 
@@ -17,12 +17,16 @@ Everything runs from one file: [`.github/workflows/publish.yml`](.github/workflo
    - it writes `CHANGELOG.md` and the version in `package.json` (+ `deno.json` / `jsr.json`), commits
      `chore(release): <name>@<version> [skip ci]`, tags `<name>@<version>` and creates the GitHub release.
    - it **never publishes**.
-2. The same job asks npm which current versions are missing (`packages.mjs --pending`) and passes
-   that list on. JSR checks and publishing are currently disabled.
-3. **`publish` job** (one matrix entry per package with something missing) builds, runs `pnpm pack`
-   (rewrites `workspace:^` to real ranges) and then stages each npm package with
-   `npm stage publish` (approve the version on npmjs.com).
-   No publish command lives in a script, a package.json or a plugin.
+2. The same job asks npm and JSR which current versions are missing
+   (`packages.mjs --pending npm|jsr`) and passes each list on.
+3. **`publish-npm`** and **`publish-jsr`** are separate jobs (one matrix entry per package with a missing
+   version), so a version that is only staged on npm never holds back, or re-runs, the JSR publish and
+   the other way round.
+   - npm: builds, runs `pnpm pack` (rewrites `workspace:^` to real ranges) and stages the package with
+     `npm stage publish` (approve the version on npmjs.com).
+   - JSR: `deno publish` from the folder given by `scripts/release/jsr-dir.sh` (a clean copy of the
+     package, `struct` excepted, see the script).
+     No publish command lives in a script, a package.json or a plugin.
 
 Re-running the pipeline retries missing versions. Published versions are skipped by the matrix.
 Versions already staged (awaiting approval), or published after the matrix was computed, are a
@@ -62,8 +66,6 @@ One toolchain, [Vite+](https://viteplus.dev) (`vite-plus`, one version via the p
 | test        | `pnpm test`      | Vitest via `vp test run`; import from `vite-plus/test`              |
 | typecheck   | `pnpm typecheck` | `tsc --noEmit` per package                                          |
 
-**JSR publishing is disabled for now** (the `deno publish` step in `publish.yml` and the JSR check in
-`packages.mjs` are commented out; versions are still kept in sync in `deno.json` / `jsr.json`).
 Deno is only used to publish to JSR (`deno publish`); `deno.json` / `jsr.json` exist for that and no test
 runs on Deno. Lit packages (`ui`, `ui-forms`) are excluded from embedded-template formatting on purpose
 (see the override in `vite.config.ts`): reflowing `html` templates changes `textContent`.
