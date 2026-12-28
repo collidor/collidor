@@ -1,0 +1,19 @@
+{
+  "name": "@collidor/result",
+  "version": "1.0.5",
+  "license": "MIT",
+  "exports": "./src/main.ts",
+  "compilerOptions": {
+    "lib": ["deno.window", "deno.ns", "dom.iterable", "ESNext", "DOM"]
+  },
+  "publish": {
+    "include": ["./src/**/*", "README.md", "deno.json", "deno.lock", "LICENSE"],
+    "exclude": ["dist", "**/*.test.ts"]
+  },
+  "lint": {
+    "rules": {
+      "exclude": ["no-explicit-any"],
+      "include": ["no-console"]
+    }
+  }
+}

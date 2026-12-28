@@ -1,0 +1,39 @@
+packages:
+  # Core libraries
+  - "result"
+  - "event"
+  - "injector"
+  - "command"
+  - "observable-event"
+  - "observable-command"
+  - "schema-command"
+  - "struct"
+  - "toolkit"
+  # UI libraries
+  - "ui"
+  - "ui-forms"
+  # Central documentation site (replaces the former per-repo docs sites)
+  - "docs"
+  # Not part of the workspace: toolkit/demo/*, */examples/* (standalone apps
+  # with their own lockfiles and pinned, older versions of these libraries).
+
+# Inner @collidor/* dependencies use the `workspace:^` protocol in each package.json.
+
+# Carried over from ui-forms/.npmrc: @collidor/ui and @collidor/struct are
+# peers there, and must not be pulled from the registry.
+autoInstallPeers: false
+strictPeerDependencies: false
+
+# Only resolve third-party versions that have been on the registry for at least
+# 14 days (in minutes), as a guard against freshly published/compromised releases.
+minimumReleaseAge: 20160
+
+allowBuilds:
+  esbuild: true
+
+# Vite+ toolchain: one version for the whole workspace. `vite` is Vite+'s bundled Vite.
+catalog:
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.0
+  vite-plus: 1.9.0
+overrides:
+  vite@*: "catalog:"

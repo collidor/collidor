@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "strict": true,
+    "useDefineForClassFields": false,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "allowImportingTsExtensions": true,
+    "types": ["node"],
+    "paths": {
+      "@collidor/ui": ["../ui/src/index.ts", "./.siblings/ui/src/index.ts"],
+      "@collidor/struct": ["../../struct/src/index.ts", "./.siblings/struct/src/index.ts"],
+      "@collidor/struct/form": [
+        "../../struct/src/form/index.ts",
+        "./.siblings/struct/src/form/index.ts"
+      ]
+    }
+  },
+  "include": ["src/**/*", "e2e/**/*", "playwright.config.ts"]
+}

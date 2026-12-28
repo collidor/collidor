@@ -1,0 +1,94 @@
+{
+  "name": "@collidor/toolkit",
+  "version": "1.2.2",
+  "description": "An umbrella package for collidor libraries.",
+  "keywords": [
+    "command",
+    "command bus",
+    "command handler"
+  ],
+  "license": "MIT",
+  "author": "Alykam Burdzaki <alykam@gmail.com> (https://alykam.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collidor/collidor.git",
+    "directory": "toolkit"
+  },
+  "type": "module",
+  "exports": {
+    "./command": {
+      "types": "./dist/command.d.ts",
+      "import": "./dist/command.js",
+      "require": "./dist/command.cjs"
+    },
+    "./event": {
+      "types": "./dist/event.d.ts",
+      "import": "./dist/event.js",
+      "require": "./dist/event.cjs"
+    },
+    "./injector": {
+      "types": "./dist/injector.d.ts",
+      "import": "./dist/injector.js",
+      "require": "./dist/injector.cjs"
+    },
+    "./observable-command": {
+      "types": "./dist/observable-command.d.ts",
+      "import": "./dist/observable-command.js",
+      "require": "./dist/observable-command.cjs"
+    },
+    "./observable-event": {
+      "types": "./dist/observable-event.d.ts",
+      "import": "./dist/observable-event.js",
+      "require": "./dist/observable-event.cjs"
+    },
+    "./result": {
+      "types": "./dist/result.d.ts",
+      "import": "./dist/result.js",
+      "require": "./dist/result.cjs"
+    },
+    "./schema-command": {
+      "types": "./dist/schema-command.d.ts",
+      "import": "./dist/schema-command.js",
+      "require": "./dist/schema-command.cjs"
+    },
+    "./struct": {
+      "types": "./dist/struct.d.ts",
+      "import": "./dist/struct.js",
+      "require": "./dist/struct.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test run",
+    "test:coverage": "vp test run --coverage",
+    "build:demo:angular": "npm --prefix demo/angular run build",
+    "build:demo:solid": "npm --prefix demo/solid run build",
+    "build:demo:react": "npm --prefix demo/react run build",
+    "build:demo:svelte": "npm --prefix demo/svelte run build",
+    "build:demo:showcase": "npm --prefix demo/showcase run build",
+    "build:demo": "npm run build:demo:angular && npm run build:demo:solid && npm run build:demo:react && npm run build:demo:svelte && npm run build:demo:showcase",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@collidor/command": "workspace:^",
+    "@collidor/event": "workspace:^",
+    "@collidor/injector": "workspace:^",
+    "@collidor/observable-command": "workspace:^",
+    "@collidor/observable-event": "workspace:^",
+    "@collidor/result": "workspace:^",
+    "@collidor/schema-command": "workspace:^",
+    "@collidor/struct": "workspace:^"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

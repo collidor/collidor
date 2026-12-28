@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="./" />
+    <title>Angular Team Builder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #090d16;
+        color: #f8fafc;
+        height: 100%;
+        min-height: 100%;
+        box-sizing: border-box;
+        overflow-x: hidden;
+        font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+        transition:
+          background-color 0.2s,
+          color 0.2s;
+      }
+      html.light,
+      html.light body,
+      html.light app-root {
+        background-color: #f8fafc !important;
+        color: #0f172a !important;
+      }
+      app-root {
+        display: block;
+        height: 100%;
+        min-height: 100%;
+      }
+      * {
+        box-sizing: border-box;
+      }
+    </style>
+  </head>
+  <body>
+    <app-root></app-root>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

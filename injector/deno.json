@@ -1,0 +1,18 @@
+{
+  "name": "@collidor/injector",
+  "version": "2.4.20",
+  "license": "MIT",
+  "exports": "./src/main.ts",
+  "publish": {
+    "include": ["./src/**/*", "README.md", "deno.json", "deno.lock", "LICENSE"],
+    "exclude": ["dist", "**/*.test.ts"]
+  },
+  "lint": {
+    "rules": {
+      "exclude": ["no-explicit-any"]
+    }
+  },
+  "compilerOptions": {
+    "lib": ["ESNext", "DOM", "deno.window"]
+  }
+}

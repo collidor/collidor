@@ -1,0 +1,36 @@
+{
+  "name": "collidor-monorepo",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Workspace root for the @collidor/* libraries, checked out side by side.",
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "test": "turbo run test",
+    "lint": "vp lint",
+    "typecheck": "turbo run typecheck",
+    "e2e": "turbo run e2e",
+    "docs": "pnpm --filter @collidor/docs build",
+    "docs:dev": "pnpm --filter @collidor/docs dev",
+    "docs:preview": "pnpm --filter @collidor/docs preview",
+    "clean": "turbo run clean && rm -rf .turbo",
+    "fmt": "vp fmt",
+    "fmt:check": "vp fmt --check",
+    "check": "vp check --deny-warnings"
+  },
+  "devDependencies": {
+    "@semantic-release/changelog": "^7.0.0",
+    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^11.0.1",
+    "@semantic-release/release-notes-generator": "^14.1.1",
+    "semantic-release": "^25.0.9",
+    "turbo": "^2.11.14",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@12.27.0"
+}

@@ -1,0 +1,264 @@
+# The one and only pipeline of the monorepo.
+#
+#   pull_request            ci (check, typecheck, build, test) + e2e
+#   push to main / manual   ci + e2e -> docs (GitHub Pages)
+#                                    -> release (semantic-release per package) -> publish (npm, JSR)
+#
+# Publishing: every `npm publish` / `npm stage publish` / `deno publish` is a step of THIS file.
+# They are deliberately not hidden behind semantic-release, a `pnpm publish`, a package script or any
+# other subprocess: npm's trusted publishing (OIDC) and provenance only work when the npm CLI itself
+# runs in a workflow step of the workflow registered as Trusted Publisher on npmjs.com / JSR.
+# semantic-release only picks the version, writes the changelog, tags and creates the GitHub release.
+name: Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Pull requests supersede themselves. Runs on main never cancel each other (a release may be in
+# flight); they queue instead.
+concurrency:
+  group: pipeline-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  NODE_VERSION: 24
+
+jobs:
+  # ---------------------------------------------------------------------------------------------
+  ci:
+    name: Check, typecheck, build, test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - uses: actions/cache@v4
+        with:
+          path: node_modules/.cache/turbo
+          key: turbo-${{ runner.os }}-${{ github.sha }}
+          restore-keys: turbo-${{ runner.os }}-
+
+      # Oxfmt (formatting) + Oxlint, both through Vite+
+      - run: pnpm check
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm test
+
+  # ---------------------------------------------------------------------------------------------
+  e2e:
+    name: End-to-end (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm --filter @collidor/ui-forms exec playwright install --with-deps chromium firefox webkit
+
+      - run: pnpm e2e
+        env:
+          E2E_BROWSERS: all
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            ui-forms/playwright-report
+            ui-forms/test-results
+
+  # ---------------------------------------------------------------------------------------------
+  docs:
+    name: Deploy documentation
+    needs: [ci]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    # the docs are deployed on every run of main, the newest one wins
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # served from https://<owner>.github.io/<repo>/, the router and the assets need that base path
+      - run: pnpm exec turbo run build --filter=@collidor/docs
+        env:
+          DOCS_BASE: /${{ github.event.repository.name }}/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  # ---------------------------------------------------------------------------------------------
+  # Decides the next version of every package from its own conventional commits and records it:
+  # CHANGELOG, package.json (+ deno.json / jsr.json), release commit, `<name>@<version>` tag and
+  # GitHub release. Publishes nothing. Afterwards it works out which versions are not yet on npm /
+  # JSR, so a failed publish is retried simply by re-running the pipeline.
+  release:
+    name: Version packages
+    needs: [ci, e2e]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # release commit, tags, GitHub releases
+      issues: write
+      pull-requests: write
+    outputs:
+      pending: ${{ steps.pending.outputs.pending }}
+      sha: ${{ steps.pending.outputs.sha }}
+    steps:
+      # always the tip of main (not the commit that triggered the run), so a re-run sees the
+      # release commits made by an earlier attempt
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Check every package has a baseline tag
+        run: |
+          missing=$(node scripts/release/packages.mjs --tagless)
+          if [ -n "$missing" ]; then
+            echo "::error::No '<name>@<version>' release tag for: $(echo $missing | tr '\n' ' ')"
+            echo "semantic-release would restart them at 1.0.0. Run scripts/release/bootstrap-tags.sh once and push the tags."
+            exit 1
+          fi
+
+      - name: semantic-release (one package at a time)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        # sequential on purpose: every release pushes a commit to main
+        run: |
+          for dir in $(node scripts/release/packages.mjs --dirs); do
+            echo "::group::semantic-release $dir"
+            (cd "$dir" && "$GITHUB_WORKSPACE/node_modules/.bin/semantic-release" --extends "$GITHUB_WORKSPACE/release.config.mjs")
+            echo "::endgroup::"
+          done
+
+      - name: Find versions that are not published yet
+        id: pending
+        run: |
+          git pull --ff-only origin main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          pending=$(node scripts/release/packages.mjs --pending)
+          echo "pending=$pending" >> "$GITHUB_OUTPUT"
+          echo "$pending" | node -e 'for (const p of JSON.parse(require("fs").readFileSync(0, "utf8"))) console.log(`${p.tag}  npm=${p.npm} jsr=${p.jsr}`)'
+
+  # ---------------------------------------------------------------------------------------------
+  # One job per package that has something to publish. All publishing happens in the steps below.
+  publish:
+    name: Publish ${{ matrix.name }}
+    needs: [release]
+    if: needs.release.outputs.pending != '[]'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.release.outputs.pending) }}
+    permissions:
+      contents: read
+      id-token: write # OIDC: npm trusted publishing + provenance, JSR
+    steps:
+      # the commit that contains the release commits
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.release.outputs.sha }}
+
+      - uses: pnpm/action-setup@v4
+
+      # No `registry-url` and no NODE_AUTH_TOKEN anywhere: an empty token makes npm stop with
+      # ENEEDAUTH instead of using OIDC.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+
+      # trusted publishing and staged publishing need a recent npm, the one bundled with Node is older
+      - name: Update npm
+        run: npm install -g npm@latest
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build ${{ matrix.name }}
+        run: pnpm exec turbo run build --filter="${{ matrix.name }}"
+
+      # `pnpm pack` (not `pnpm publish`) because it rewrites `workspace:^` to real version ranges;
+      # the registry upload itself is done by the npm CLI in the next step.
+      - name: Pack ${{ matrix.name }}
+        id: pack
+        run: |
+          mkdir -p "$RUNNER_TEMP/pack"
+          pnpm --filter "${{ matrix.name }}" pack --pack-destination "$RUNNER_TEMP/pack"
+          echo "tarball=$(ls "$RUNNER_TEMP"/pack/*.tgz)" >> "$GITHUB_OUTPUT"
+
+      - name: npm publish ${{ matrix.tag }}
+        if: matrix.npm && !matrix.stage
+        run: npm publish "${{ steps.pack.outputs.tarball }}" --provenance --access public
+
+      # staged: the version only goes live once approved on npmjs.com
+      - name: npm stage publish ${{ matrix.tag }} (approve on npmjs.com)
+        if: matrix.npm && matrix.stage
+        run: npm stage publish "${{ steps.pack.outputs.tarball }}" --provenance --access public
+
+      - name: JSR publish ${{ matrix.tag }}
+        if: matrix.jsr
+        working-directory: ${{ matrix.dir }}
+        run: deno publish --allow-slow-types --allow-dirty

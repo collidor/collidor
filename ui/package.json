@@ -1,0 +1,65 @@
+{
+  "name": "@collidor/ui",
+  "version": "3.0.1",
+  "description": "High-performance Web Component UI library with Golden Ratio relative spacing and OKLCH derived colors",
+  "keywords": [],
+  "homepage": "https://github.com/collidor/ui#readme",
+  "bugs": {
+    "url": "https://github.com/collidor/ui/issues"
+  },
+  "license": "MIT",
+  "author": "Alykam Burdzaki <alykam@gmail.com> (https://alykam.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collidor/collidor.git",
+    "directory": "ui"
+  },
+  "directories": {
+    "doc": "docs"
+  },
+  "files": [
+    "dist",
+    "src",
+    "!src/__tests__"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./bundle": "./dist/bundle.js",
+    "./globals": {
+      "types": "./src/globals.d.ts"
+    },
+    "./tokens.css": "./src/tokens.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "dev": "vp dev",
+    "build": "vp build && vp build --mode bundle",
+    "test": "vp test run"
+  },
+  "dependencies": {
+    "lit": "^3.3.3"
+  },
+  "devDependencies": {
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^26.6.11",
+    "jsdom": "^31.0.1",
+    "lit": "^3.3.3",
+    "typescript": "~7.0.2",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "lit": "^3.3.0"
+  }
+}

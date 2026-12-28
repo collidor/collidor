@@ -1,0 +1,80 @@
+{
+  "name": "@collidor/struct",
+  "version": "1.1.1",
+  "description": "Modular data structure builder with Standard Schema, JSON Schema, Zod interop, Axon graph port typing, and Vee-Validate form generation",
+  "license": "MIT",
+  "author": "Alykam Burdzaki <alykam@gmail.com> (https://alykam.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collidor/collidor.git",
+    "directory": "struct"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./bridges/axon": {
+      "types": "./dist/bridges/axon.d.ts",
+      "import": "./dist/bridges/axon.js",
+      "require": "./dist/bridges/axon.cjs"
+    },
+    "./bridges/zod": {
+      "types": "./dist/bridges/zod.d.ts",
+      "import": "./dist/bridges/zod.js",
+      "require": "./dist/bridges/zod.cjs"
+    },
+    "./bridges/jsonSchema": {
+      "types": "./dist/bridges/jsonSchema.d.ts",
+      "import": "./dist/bridges/jsonSchema.js",
+      "require": "./dist/bridges/jsonSchema.cjs"
+    },
+    "./form": {
+      "types": "./dist/form/index.d.ts",
+      "import": "./dist/form/index.js",
+      "require": "./dist/form/index.cjs"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "vp pack",
+    "test": "vp test run",
+    "dev": "vp pack --watch",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "fast-check": "^4.11.0",
+    "typescript": "~7.0.2",
+    "vee-validate": "^4.15.1",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "vee-validate": "^4.0.0",
+    "zod": "^4.6.6"
+  },
+  "peerDependenciesMeta": {
+    "vee-validate": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  }
+}

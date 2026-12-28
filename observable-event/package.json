@@ -1,0 +1,46 @@
+{
+  "name": "@collidor/observable-event",
+  "version": "1.1.1",
+  "description": "An umbrella package for collidor libraries.",
+  "keywords": [
+    "command",
+    "command bus",
+    "command handler"
+  ],
+  "license": "MIT",
+  "author": "Alykam Burdzaki <alykam@gmail.com> (https://alykam.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collidor/collidor.git",
+    "directory": "observable-event"
+  },
+  "type": "module",
+  "main": "dist/main.cjs",
+  "module": "dist/main.js",
+  "types": "dist/main.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test run",
+    "test:coverage": "vp test run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "dependencies": {
+    "@collidor/event": "workspace:^"
+  },
+  "devDependencies": {
+    "rxjs": "^7.8.2",
+    "typescript": "~7.0.2",
+    "vite-plus": "catalog:",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "rxjs": "^7"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

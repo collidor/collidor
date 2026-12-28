@@ -1,0 +1,43 @@
+{
+  "name": "@collidor/injector",
+  "version": "2.4.20",
+  "description": "A tiny dependency injection container with type inference",
+  "keywords": [
+    "DI",
+    "container",
+    "dependency",
+    "dependency injection",
+    "dependency injection container",
+    "injection",
+    "injection container",
+    "injector"
+  ],
+  "license": "MIT",
+  "author": "Alykam Burdzaki <alykam@gmail.com> (https://alykam.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/collidor/collidor.git",
+    "directory": "injector"
+  },
+  "type": "module",
+  "main": "dist/main.cjs",
+  "module": "dist/main.js",
+  "types": "dist/main.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test run",
+    "test:coverage": "vp test run --coverage",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "~7.0.2",
+    "vite-plus": "catalog:"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@collidor/observable-event",
+  "version": "1.1.1",
+  "license": "MIT",
+  "exports": "./src/main.ts",
+  "compilerOptions": {
+    "lib": ["deno.window", "deno.ns", "dom.iterable", "ESNext", "DOM"]
+  },
+  "publish": {
+    "include": ["./src/**/*", "README.md", "deno.json", "deno.lock", "LICENSE"],
+    "exclude": ["dist", "**/*.test.ts"]
+  },
+  "imports": {
+    "@collidor/event": "jsr:@collidor/event@^4.7.2",
+    "rxjs": "npm:rxjs@^7.8.2",
+    "rxjs/operators": "npm:rxjs@^7.8.2/operators",
+    "zod": "npm:zod@^4"
+  },
+  "lint": {
+    "rules": {
+      "exclude": ["no-explicit-any"],
+      "include": ["no-console"]
+    }
+  }
+}

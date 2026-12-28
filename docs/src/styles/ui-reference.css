@@ -1,0 +1,387 @@
+/* ==========================================================================
+   @collidor/ui component reference — page styles
+   Ported from the former ui/docs-site. Everything is expressed through the
+   shared --ui-* tokens so the site re-themes when data-theme changes.
+   ========================================================================== */
+
+:root {
+  --docs-sidebar-border: var(--ui-color-border, oklch(0.22 0.02 260));
+  --docs-sidebar-bg: var(--ui-color-surface, oklch(0.14 0.02 260));
+  --docs-card-bg: var(--ui-color-surface-elevated, oklch(0.18 0.025 260));
+  --docs-code-bg: var(--ui-color-surface-elevated, oklch(0.12 0.015 260));
+  --docs-border: var(--ui-color-border, oklch(0.28 0.025 260));
+  --docs-text: var(--ui-color-text, oklch(0.96 0.005 260));
+  --docs-text-muted: var(--ui-color-text-muted, oklch(0.78 0.02 260));
+  --docs-accent: var(--ui-color-primary, oklch(0.62 0.2 260));
+  --docs-accent-hover: var(--ui-color-primary-hover, oklch(0.7 0.2 260));
+}
+
+.doc-section:focus {
+  outline: none;
+}
+
+/* ==========================================================================
+   Section (one per component)
+   ========================================================================== */
+.doc-section {
+  margin-bottom: 72px;
+  scroll-margin-top: 84px;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--docs-text);
+  margin: 0;
+}
+
+.section-tag {
+  font-size: 0.72rem;
+  font-family: "SF Mono", ui-monospace, monospace;
+  color: var(--docs-accent);
+  background: var(--ui-color-primary-subtle, oklch(0.62 0.2 260 / 0.12));
+  border: 1px solid var(--ui-color-primary-border, oklch(0.62 0.2 260 / 0.3));
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.section-description {
+  font-size: 0.88rem;
+  color: var(--docs-text-muted);
+  margin: 0 0 20px;
+  line-height: 1.7;
+}
+
+/* Divider */
+.doc-section + .doc-section {
+  border-top: 1px solid var(--docs-border);
+  padding-top: 72px;
+}
+
+/* ==========================================================================
+   Demo block (live preview + code snippet)
+   ========================================================================== */
+.demo-block {
+  border: 1px solid var(--docs-border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  background: var(--docs-card-bg);
+}
+
+.demo-block + .demo-block {
+  margin-top: 16px;
+}
+
+.demo-label {
+  padding: 8px 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--docs-text-muted);
+  background: var(--docs-sidebar-bg);
+  border-bottom: 1px solid var(--docs-border);
+  user-select: none;
+}
+
+.demo-preview {
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 72px;
+}
+
+.demo-preview.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.demo-preview.center {
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   Props table
+   ========================================================================== */
+.props-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin-bottom: 24px;
+  border: 1px solid var(--docs-border);
+  border-radius: 10px;
+}
+
+.props-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.props-table thead {
+  background: var(--docs-sidebar-bg);
+}
+
+.props-table th {
+  padding: 8px 14px;
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--docs-text-muted);
+  border-bottom: 1px solid var(--docs-border);
+}
+
+.props-table td {
+  padding: 8px 14px;
+  vertical-align: top;
+  border-bottom: 1px solid var(--docs-border);
+  color: var(--docs-text);
+}
+
+.props-table tr:last-child td {
+  border-bottom: none;
+}
+
+.props-table tr:hover td {
+  background: var(--ui-color-primary-subtle, oklch(0.62 0.2 260 / 0.05));
+}
+
+.prop-name {
+  font-family: "SF Mono", ui-monospace, monospace;
+  color: var(--docs-accent);
+  font-size: 0.78rem;
+}
+
+.prop-type {
+  font-family: "SF Mono", ui-monospace, monospace;
+  color: var(--ui-color-warning, oklch(0.72 0.14 55));
+  font-size: 0.75rem;
+}
+
+.prop-default {
+  font-family: "SF Mono", ui-monospace, monospace;
+  color: var(--docs-text-muted);
+  font-size: 0.75rem;
+}
+
+.prop-desc {
+  color: var(--docs-text-muted);
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   Sub-headings
+   ========================================================================== */
+.subsection-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--docs-text-muted);
+  margin: 28px 0 10px;
+}
+
+/* ==========================================================================
+   Hero / intro
+   ========================================================================== */
+.docs-hero {
+  padding: 0 0 56px;
+  border-bottom: 1px solid var(--docs-border);
+  margin-bottom: 64px;
+}
+
+.docs-hero-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-family: "SF Mono", ui-monospace, monospace;
+  color: var(--docs-accent);
+  background: var(--ui-color-primary-subtle, oklch(0.62 0.2 260 / 0.12));
+  border: 1px solid var(--ui-color-primary-border, oklch(0.62 0.2 260 / 0.3));
+  border-radius: 99px;
+  padding: 3px 12px;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+}
+
+.docs-hero h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+  line-height: 1.15;
+  color: var(--docs-text);
+}
+
+.docs-hero h1 span {
+  color: var(--docs-accent);
+}
+
+.docs-hero p {
+  font-size: 1rem;
+  color: var(--docs-text-muted);
+  max-width: 560px;
+  margin: 0 0 28px;
+  line-height: 1.7;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  background: var(--docs-card-bg);
+  border: 1px solid var(--docs-border);
+  border-radius: 8px;
+  padding: 5px 12px;
+  color: var(--docs-text-muted);
+}
+
+.hero-pill span:first-child {
+  font-size: 1rem;
+}
+
+/* Highlight row */
+.demo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   Section API / Examples Tabs & Live Event Log
+   ========================================================================== */
+.section-tabs {
+  margin-bottom: 20px;
+}
+
+.section-tab-panel[hidden] {
+  display: none !important;
+}
+
+.event-demo-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.event-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: var(--docs-sidebar-bg);
+  border-top: 1px solid var(--docs-border);
+  border-bottom: 1px solid var(--docs-border);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--docs-text-muted);
+}
+
+.event-log-clear {
+  background: transparent;
+  border: 1px solid var(--docs-border);
+  border-radius: 5px;
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  font-family: inherit;
+  color: var(--docs-text-muted);
+  cursor: pointer;
+  transition:
+    border-color 120ms,
+    color 120ms;
+}
+
+.event-log-clear:hover,
+.event-log-clear:focus-visible {
+  border-color: var(--docs-accent);
+  color: var(--docs-text);
+}
+
+.event-log {
+  background: var(--docs-code-bg);
+  padding: 10px 14px;
+  max-height: 210px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: "SF Mono", ui-monospace, monospace;
+  font-size: 0.74rem;
+}
+
+.event-log-empty {
+  color: var(--docs-text-muted);
+  font-style: italic;
+  font-family: inherit;
+  font-size: 0.78rem;
+}
+
+.event-log-entry {
+  border: 1px solid var(--docs-border);
+  border-radius: 6px;
+  background: var(--docs-card-bg);
+  padding: 6px 10px;
+}
+
+.event-log-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.event-log-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--docs-accent);
+  background: var(--ui-color-primary-subtle, oklch(0.62 0.2 260 / 0.14));
+  border: 1px solid var(--ui-color-primary-border, oklch(0.62 0.2 260 / 0.3));
+  border-radius: 99px;
+  padding: 1px 8px;
+}
+
+.event-log-time {
+  font-size: 0.66rem;
+  color: var(--docs-text-muted);
+}
+
+.event-log-detail {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--docs-text);
+  line-height: 1.45;
+  font-size: 0.72rem;
+}
+
+/* ==========================================================================
+   Responsive

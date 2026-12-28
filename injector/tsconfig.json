@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "outDir": "/dist",
+    "rootDir": "./src",
+    "allowImportingTsExtensions": true,
+    "emitDeclarationOnly": true,
+    "declaration": true,
+    "moduleResolution": "nodenext",
+    "target": "ES2022",
+    "module": "NodeNext",
+    "lib": ["ESNext", "DOM"]
+  },
+  "include": ["src/**/*"]
+}
