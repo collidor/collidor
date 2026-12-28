@@ -52,10 +52,12 @@ jobs:
           key: turbo-${{ runner.os }}-${{ github.sha }}
           restore-keys: turbo-${{ runner.os }}-
 
+      # Built first: Oxlint's type-aware rules resolve `@collidor/*` imports through each package's
+      # dist/, so on a clean checkout they report hundreds of false errors until it exists.
+      - run: pnpm build
       # Oxfmt (formatting) + Oxlint, both through Vite+
       - run: pnpm check
       - run: pnpm typecheck
-      - run: pnpm build
       - run: pnpm test
 
   # ---------------------------------------------------------------------------------------------
